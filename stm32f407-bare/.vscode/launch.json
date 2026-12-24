@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "Debug (ST-LINK)",
+    "type": "cortex-debug",
+    "request": "launch",
+    "servertype": "openocd",
+    "configFiles": ["board/stm32f4discovery.cfg"],
+    "cwd": "${workspaceFolder}",
+    "executable": "${workspaceFolder}/build/firmware.elf",
+    "device": "STM32F407VG",
+    "runToEntryPoint": "main",
+    "preLaunchTask": "build"
+  }]
+}
