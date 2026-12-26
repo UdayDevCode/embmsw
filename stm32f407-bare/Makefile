@@ -28,8 +28,11 @@ $(BUILD):
 flash: $(ELF)
 	$(OPENOCD) -c "program $(ELF) verify reset exit"
 
+debug: $(ELF)
+	gdb-multiarch $(ELF) -ex 'target extended-remote | $(OPENOCD) -c "gdb_port pipe; log_output openocd.log"' -ex "monitor reset halt" -ex "break main" -ex "continue"
+
 clean:
 	rm -rf $(BUILD)
 
 -include $(OBJS:.o=.d)
-.PHONY: all flash clean
+.PHONY: all flash debug clean
