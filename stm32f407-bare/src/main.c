@@ -1,4 +1,6 @@
 #include <stdint.h>
+#include "armarchexp.h"
+
 
 #define REG32(a)      (*(volatile uint32_t *)(a))
 #define RCC_AHB1ENR   REG32(0x40023830u)
@@ -28,6 +30,7 @@ static void delay_ms(uint32_t ms)
 
 int main(void)
 {
+    test_function();
     RCC_AHB1ENR |= (1u << 3);        /* GPIOD clock */
     (void)RCC_AHB1ENR;               /* wait for the clock to take effect */
 

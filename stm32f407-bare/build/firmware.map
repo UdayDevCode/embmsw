@@ -1,11 +1,43 @@
 
 Discarded input sections
 
+ .group         0x00000000        0xc build/armarchexp.o
+ .group         0x00000000        0xc build/armarchexp.o
+ .text          0x00000000        0x0 build/armarchexp.o
+ .data          0x00000000        0x0 build/armarchexp.o
+ .bss           0x00000000        0x0 build/armarchexp.o
+ .text.example  0x00000000       0x1a build/armarchexp.o
+ .text.calculate
+                0x00000000        0x4 build/armarchexp.o
+ .text.read_signed
+                0x00000000        0x6 build/armarchexp.o
+ .text.read_unsigned
+                0x00000000        0x4 build/armarchexp.o
+ .text.data_producer
+                0x00000000        0x2 build/armarchexp.o
+ .bss.p10       0x00000000        0x4 build/armarchexp.o
+ .bss.p9        0x00000000        0x4 build/armarchexp.o
+ .bss.p8        0x00000000        0x4 build/armarchexp.o
+ .bss.p7        0x00000000        0x4 build/armarchexp.o
+ .bss.p6        0x00000000        0x4 build/armarchexp.o
+ .bss.p5        0x00000000        0x4 build/armarchexp.o
+ .bss.p4        0x00000000        0x4 build/armarchexp.o
+ .bss.p3        0x00000000        0x4 build/armarchexp.o
+ .bss.p2        0x00000000        0x4 build/armarchexp.o
+ .bss.p1        0x00000000        0x4 build/armarchexp.o
+ .rodata.global_constant
+                0x00000000        0x4 build/armarchexp.o
+ .bss.global_uninitialized
+                0x00000000        0x4 build/armarchexp.o
+ .data.global_initialized
+                0x00000000        0x4 build/armarchexp.o
  .group         0x00000000        0xc build/main.o
  .group         0x00000000        0xc build/main.o
  .text          0x00000000        0x0 build/main.o
  .data          0x00000000        0x0 build/main.o
  .bss           0x00000000        0x0 build/main.o
+ .debug_macro   0x00000000      0xacc build/main.o
+ .debug_macro   0x00000000      0x34e build/main.o
  .group         0x00000000        0xc build/startup.o
  .group         0x00000000        0xc build/startup.o
  .text          0x00000000        0x0 build/startup.o
@@ -24,6 +56,7 @@ CCM              0x10000000         0x00010000         rw
 
 Linker script and memory map
 
+LOAD build/armarchexp.o
 LOAD build/main.o
 LOAD build/startup.o
 LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/libgcc.a
@@ -36,71 +69,75 @@ LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/libgcc.a
                 0x08000000                vector_table
                 0x08000188                        . = ALIGN (0x4)
 
-.text           0x08000188      0x100
+.text           0x08000188      0x108
                 0x08000188                        . = ALIGN (0x4)
  *(.text*)
+ .text.test_function
+                0x08000188        0x2 build/armarchexp.o
+                0x08000188                test_function
+ *fill*         0x0800018a        0x2 
  .text.delay_ms
-                0x08000188       0x18 build/main.o
+                0x0800018c       0x18 build/main.o
  .text.SysTick_Handler
-                0x080001a0       0x10 build/main.o
-                0x080001a0                SysTick_Handler
- .text.main     0x080001b0       0x7c build/main.o
-                0x080001b0                main
+                0x080001a4       0x10 build/main.o
+                0x080001a4                SysTick_Handler
+ .text.main     0x080001b4       0x80 build/main.o
+                0x080001b4                main
  .text.Default_Handler
-                0x0800022c        0x2 build/startup.o
-                0x0800022c                DebugMon_Handler
-                0x0800022c                HardFault_Handler
-                0x0800022c                PendSV_Handler
-                0x0800022c                NMI_Handler
-                0x0800022c                UsageFault_Handler
-                0x0800022c                Default_Handler
-                0x0800022c                MemManage_Handler
-                0x0800022c                SVC_Handler
-                0x0800022c                BusFault_Handler
- *fill*         0x0800022e        0x2 
+                0x08000234        0x2 build/startup.o
+                0x08000234                DebugMon_Handler
+                0x08000234                HardFault_Handler
+                0x08000234                PendSV_Handler
+                0x08000234                NMI_Handler
+                0x08000234                UsageFault_Handler
+                0x08000234                Default_Handler
+                0x08000234                MemManage_Handler
+                0x08000234                SVC_Handler
+                0x08000234                BusFault_Handler
+ *fill*         0x08000236        0x2 
  .text.Reset_Handler
-                0x08000230       0x58 build/startup.o
-                0x08000230                Reset_Handler
-                0x08000288                        . = ALIGN (0x4)
+                0x08000238       0x58 build/startup.o
+                0x08000238                Reset_Handler
+                0x08000290                        . = ALIGN (0x4)
 
-.glue_7         0x08000288        0x0
- .glue_7        0x08000288        0x0 linker stubs
+.glue_7         0x08000290        0x0
+ .glue_7        0x08000290        0x0 linker stubs
 
-.glue_7t        0x08000288        0x0
- .glue_7t       0x08000288        0x0 linker stubs
+.glue_7t        0x08000290        0x0
+ .glue_7t       0x08000290        0x0 linker stubs
 
-.vfp11_veneer   0x08000288        0x0
- .vfp11_veneer  0x08000288        0x0 linker stubs
+.vfp11_veneer   0x08000290        0x0
+ .vfp11_veneer  0x08000290        0x0 linker stubs
 
-.v4_bx          0x08000288        0x0
- .v4_bx         0x08000288        0x0 linker stubs
+.v4_bx          0x08000290        0x0
+ .v4_bx         0x08000290        0x0 linker stubs
 
-.iplt           0x08000288        0x0
- .iplt          0x08000288        0x0 build/main.o
+.iplt           0x08000290        0x0
+ .iplt          0x08000290        0x0 build/main.o
 
-.rel.dyn        0x08000288        0x0
- .rel.iplt      0x08000288        0x0 build/main.o
+.rel.dyn        0x08000290        0x0
+ .rel.iplt      0x08000290        0x0 build/main.o
 
-.rodata         0x08000288        0x0
-                0x08000288                        . = ALIGN (0x4)
+.rodata         0x08000290        0x0
+                0x08000290                        . = ALIGN (0x4)
  *(.rodata*)
-                0x08000288                        . = ALIGN (0x4)
+                0x08000290                        . = ALIGN (0x4)
 
 .ARM.exidx
  *(.ARM.exidx*)
-                0x08000288                        _sidata = LOADADDR (.data)
+                0x08000290                        _sidata = LOADADDR (.data)
 
-.data           0x20000000        0x0 load address 0x08000288
+.data           0x20000000        0x0 load address 0x08000290
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data*)
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _edata = .
 
-.igot.plt       0x20000000        0x0 load address 0x08000288
+.igot.plt       0x20000000        0x0 load address 0x08000290
  .igot.plt      0x20000000        0x0 build/main.o
 
-.bss            0x20000000        0x4 load address 0x08000288
+.bss            0x20000000        0x4 load address 0x08000290
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sbss = .
  *(.bss*)
@@ -112,52 +149,66 @@ LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/libgcc.a
 OUTPUT(build/firmware.elf elf32-littlearm)
 LOAD linker stubs
 
-.debug_info     0x00000000      0x2e9
- .debug_info    0x00000000      0x154 build/main.o
- .debug_info    0x00000154      0x195 build/startup.o
+.debug_info     0x00000000      0x659
+ .debug_info    0x00000000      0x35b build/armarchexp.o
+ .debug_info    0x0000035b      0x169 build/main.o
+ .debug_info    0x000004c4      0x195 build/startup.o
 
-.debug_abbrev   0x00000000      0x208
- .debug_abbrev  0x00000000      0x100 build/main.o
- .debug_abbrev  0x00000100      0x108 build/startup.o
+.debug_abbrev   0x00000000      0x381
+ .debug_abbrev  0x00000000      0x15b build/armarchexp.o
+ .debug_abbrev  0x0000015b      0x11e build/main.o
+ .debug_abbrev  0x00000279      0x108 build/startup.o
 
 .debug_loclists
-                0x00000000       0xb9
+                0x00000000      0x119
  .debug_loclists
-                0x00000000       0x56 build/main.o
+                0x00000000       0x60 build/armarchexp.o
  .debug_loclists
-                0x00000056       0x63 build/startup.o
+                0x00000060       0x56 build/main.o
+ .debug_loclists
+                0x000000b6       0x63 build/startup.o
 
-.debug_aranges  0x00000000       0x58
+.debug_aranges  0x00000000       0xa0
  .debug_aranges
-                0x00000000       0x30 build/main.o
+                0x00000000       0x48 build/armarchexp.o
  .debug_aranges
-                0x00000030       0x28 build/startup.o
+                0x00000048       0x30 build/main.o
+ .debug_aranges
+                0x00000078       0x28 build/startup.o
 
 .debug_rnglists
-                0x00000000       0x50
+                0x00000000       0x82
  .debug_rnglists
-                0x00000000       0x2b build/main.o
+                0x00000000       0x31 build/armarchexp.o
  .debug_rnglists
-                0x0000002b       0x25 build/startup.o
+                0x00000031       0x2c build/main.o
+ .debug_rnglists
+                0x0000005d       0x25 build/startup.o
 
-.debug_macro    0x00000000      0xe8a
- .debug_macro   0x00000000       0x50 build/main.o
- .debug_macro   0x00000050      0xacc build/main.o
- .debug_macro   0x00000b1c      0x34e build/main.o
- .debug_macro   0x00000e6a       0x20 build/startup.o
+.debug_macro    0x00000000      0xeb8
+ .debug_macro   0x00000000       0x24 build/armarchexp.o
+ .debug_macro   0x00000024      0xacc build/armarchexp.o
+ .debug_macro   0x00000af0      0x34e build/armarchexp.o
+ .debug_macro   0x00000e3e       0x5a build/main.o
+ .debug_macro   0x00000e98       0x20 build/startup.o
 
-.debug_line     0x00000000      0x24f
- .debug_line    0x00000000      0x159 build/main.o
- .debug_line    0x00000159       0xf6 build/startup.o
+.debug_line     0x00000000      0x395
+ .debug_line    0x00000000      0x131 build/armarchexp.o
+ .debug_line    0x00000131      0x16e build/main.o
+ .debug_line    0x0000029f       0xf6 build/startup.o
 
-.debug_str      0x00000000     0x3961
- .debug_str     0x00000000     0x3961 build/main.o
-                               0x3a22 (size before relaxing)
- .debug_str     0x00003961        0x0 build/startup.o
+.debug_str      0x00000000     0x3a80
+ .debug_str     0x00000000     0x3a80 build/armarchexp.o
+                               0x3a3b (size before relaxing)
+ .debug_str     0x00003a80        0x0 build/main.o
+                               0x3a42 (size before relaxing)
+ .debug_str     0x00003a80        0x0 build/startup.o
                                0x39a0 (size before relaxing)
 
 .comment        0x00000000       0x26
- .comment       0x00000000       0x26 build/main.o
+ .comment       0x00000000       0x26 build/armarchexp.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 build/main.o
                                  0x27 (size before relaxing)
  .comment       0x00000026        0x0 build/startup.o
                                  0x27 (size before relaxing)
@@ -165,10 +216,13 @@ LOAD linker stubs
 .ARM.attributes
                 0x00000000       0x34
  .ARM.attributes
-                0x00000000       0x34 build/main.o
+                0x00000000       0x34 build/armarchexp.o
  .ARM.attributes
-                0x00000034       0x34 build/startup.o
+                0x00000034       0x34 build/main.o
+ .ARM.attributes
+                0x00000068       0x34 build/startup.o
 
-.debug_frame    0x00000000       0x88
- .debug_frame   0x00000000       0x50 build/main.o
- .debug_frame   0x00000050       0x38 build/startup.o
+.debug_frame    0x00000000      0x104
+ .debug_frame   0x00000000       0x7c build/armarchexp.o
+ .debug_frame   0x0000007c       0x50 build/main.o
+ .debug_frame   0x000000cc       0x38 build/startup.o

@@ -1,0 +1,80 @@
+
+build/armarchexp.o:     file format elf32-littlearm
+
+
+Disassembly of section .text.example:
+
+00000000 <example>:
+static int file_static = 200;
+
+const int global_constant = 300;
+
+void example(void)
+{
+   0:	b508      	push	{r3, lr}
+    int local = 10;
+    static int persistent = 20;
+
+    const int local_constant = 30;
+
+    uint8_t *buffer = malloc(100);
+   2:	2064      	movs	r0, #100	@ 0x64
+   4:	f7ff fffe 	bl	0 <malloc>
+
+    if(buffer != NULL)
+   8:	b118      	cbz	r0, 12 <example+0x12>
+    {
+        buffer[0] = 50;
+   a:	2232      	movs	r2, #50	@ 0x32
+   c:	7002      	strb	r2, [r0, #0]
+        free(buffer);
+   e:	f7ff fffe 	bl	0 <free>
+    }
+}
+  12:	bd08      	pop	{r3, pc}
+
+Disassembly of section .text.calculate:
+
+00000000 <calculate>:
+    int x = 10;
+    int y = 20;
+    int z = x + y;
+
+    return z;
+}
+   0:	201e      	movs	r0, #30
+   2:	4770      	bx	lr
+
+Disassembly of section .text.read_signed:
+
+00000000 <read_signed>:
+int64_t *p10;
+
+int32_t read_signed(const int8_t *p)
+{
+    return *p;
+}
+   0:	f990 0000 	ldrsb.w	r0, [r0]
+   4:	4770      	bx	lr
+
+Disassembly of section .text.read_unsigned:
+
+00000000 <read_unsigned>:
+
+int32_t read_unsigned(const uint8_t *p)
+{
+    return *p;
+}
+   0:	7800      	ldrb	r0, [r0, #0]
+   2:	4770      	bx	lr
+
+Disassembly of section .text.data_producer:
+
+00000000 <data_producer>:
+{
+    uint8_t data = 0xFF;
+
+    read_signed((int8_t*)&data);
+
+}
+   0:	4770      	bx	lr

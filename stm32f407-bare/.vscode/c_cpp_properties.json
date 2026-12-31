@@ -6,6 +6,6 @@
     "compilerArgs": ["-mcpu=cortex-m4", "-mthumb", "-mfpu=fpv4-sp-d16", "-mfloat-abi=hard", "-ffreestanding"],
     "cStandard": "c11",
     "intelliSenseMode": "gcc-arm",
-    "includePath": ["${workspaceFolder}/src"]
+    "includePath": ["${workspaceFolder}/src", "${workspaceFolder}/inc"]
   }]
 }

@@ -9,6 +9,7 @@ CPU     := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
 CFLAGS  := $(CPU) -std=c11 -Og -g3 -ffreestanding -fno-tree-loop-distribute-patterns \
            -ffunction-sections -fdata-sections -MMD -MP \
            -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wundef
+CFLAGS  += -Iinc
 LDFLAGS := $(CPU) -nostdlib -T linker/stm32f407vg.ld -Wl,--gc-sections -Wl,-Map=$(BUILD)/firmware.map
 OPENOCD := openocd -f board/stm32f4discovery.cfg
 

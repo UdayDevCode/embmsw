@@ -1,0 +1,158 @@
+
+build/firmware.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+08000188 <delay_ms>:
+    ticks++;
+}
+
+static void delay_ms(uint32_t ms)
+{
+    uint32_t start = ticks;
+ 8000188:	4b04      	ldr	r3, [pc, #16]	@ (800019c <delay_ms+0x14>)
+ 800018a:	681a      	ldr	r2, [r3, #0]
+    while ((ticks - start) < ms) {
+ 800018c:	e000      	b.n	8000190 <delay_ms+0x8>
+        __asm volatile ("wfi");
+ 800018e:	bf30      	wfi
+    while ((ticks - start) < ms) {
+ 8000190:	4b02      	ldr	r3, [pc, #8]	@ (800019c <delay_ms+0x14>)
+ 8000192:	681b      	ldr	r3, [r3, #0]
+ 8000194:	1a9b      	subs	r3, r3, r2
+ 8000196:	4283      	cmp	r3, r0
+ 8000198:	d3f9      	bcc.n	800018e <delay_ms+0x6>
+    }
+}
+ 800019a:	4770      	bx	lr
+ 800019c:	20000000 	.word	0x20000000
+
+080001a0 <SysTick_Handler>:
+    ticks++;
+ 80001a0:	4a02      	ldr	r2, [pc, #8]	@ (80001ac <SysTick_Handler+0xc>)
+ 80001a2:	6813      	ldr	r3, [r2, #0]
+ 80001a4:	3301      	adds	r3, #1
+ 80001a6:	6013      	str	r3, [r2, #0]
+}
+ 80001a8:	4770      	bx	lr
+ 80001aa:	bf00      	nop
+ 80001ac:	20000000 	.word	0x20000000
+
+080001b0 <main>:
+
+int main(void)
+{
+ 80001b0:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+    RCC_AHB1ENR |= (1u << 3);        /* GPIOD clock */
+ 80001b2:	4b1c      	ldr	r3, [pc, #112]	@ (8000224 <main+0x74>)
+ 80001b4:	f8d3 2830 	ldr.w	r2, [r3, #2096]	@ 0x830
+ 80001b8:	f042 0208 	orr.w	r2, r2, #8
+ 80001bc:	f8c3 2830 	str.w	r2, [r3, #2096]	@ 0x830
+    (void)RCC_AHB1ENR;               /* wait for the clock to take effect */
+ 80001c0:	f8d3 3830 	ldr.w	r3, [r3, #2096]	@ 0x830
+
+    for (uint32_t pin = LED_FIRST; pin < LED_FIRST + 4u; pin++) {
+ 80001c4:	220c      	movs	r2, #12
+ 80001c6:	e00d      	b.n	80001e4 <main+0x34>
+        GPIOD_MODER = (GPIOD_MODER & ~(3u << (pin * 2u))) | (1u << (pin * 2u));
+ 80001c8:	4817      	ldr	r0, [pc, #92]	@ (8000228 <main+0x78>)
+ 80001ca:	f8d0 3c00 	ldr.w	r3, [r0, #3072]	@ 0xc00
+ 80001ce:	0054      	lsls	r4, r2, #1
+ 80001d0:	2103      	movs	r1, #3
+ 80001d2:	40a1      	lsls	r1, r4
+ 80001d4:	ea23 0301 	bic.w	r3, r3, r1
+ 80001d8:	2101      	movs	r1, #1
+ 80001da:	40a1      	lsls	r1, r4
+ 80001dc:	430b      	orrs	r3, r1
+ 80001de:	f8c0 3c00 	str.w	r3, [r0, #3072]	@ 0xc00
+    for (uint32_t pin = LED_FIRST; pin < LED_FIRST + 4u; pin++) {
+ 80001e2:	3201      	adds	r2, #1
+ 80001e4:	2a0f      	cmp	r2, #15
+ 80001e6:	d9ef      	bls.n	80001c8 <main+0x18>
+    }
+
+    SYST_RVR = (CPU_HZ / 1000u) - 1u;
+ 80001e8:	f04f 22e0 	mov.w	r2, #3758153728	@ 0xe000e000
+ 80001ec:	f643 637f 	movw	r3, #15999	@ 0x3e7f
+ 80001f0:	6153      	str	r3, [r2, #20]
+    SYST_CVR = 0u;
+ 80001f2:	2300      	movs	r3, #0
+ 80001f4:	6193      	str	r3, [r2, #24]
+    SYST_CSR = 7u;                   /* core clock, interrupt, enable */
+ 80001f6:	2107      	movs	r1, #7
+ 80001f8:	6111      	str	r1, [r2, #16]
+
+    uint32_t i = 0u;
+    for (;;) {
+        uint32_t pin = LED_FIRST + (i++ % 4u);
+ 80001fa:	1c5e      	adds	r6, r3, #1
+ 80001fc:	f003 0403 	and.w	r4, r3, #3
+ 8000200:	f104 030c 	add.w	r3, r4, #12
+        GPIOD_BSRR = 1u << pin;          /* set */
+ 8000204:	2501      	movs	r5, #1
+ 8000206:	fa05 f303 	lsl.w	r3, r5, r3
+ 800020a:	4f07      	ldr	r7, [pc, #28]	@ (8000228 <main+0x78>)
+ 800020c:	f8c7 3c18 	str.w	r3, [r7, #3096]	@ 0xc18
+        delay_ms(150u);
+ 8000210:	2096      	movs	r0, #150	@ 0x96
+ 8000212:	f7ff ffb9 	bl	8000188 <delay_ms>
+        GPIOD_BSRR = 1u << (pin + 16u);  /* reset */
+ 8000216:	f104 031c 	add.w	r3, r4, #28
+ 800021a:	409d      	lsls	r5, r3
+ 800021c:	f8c7 5c18 	str.w	r5, [r7, #3096]	@ 0xc18
+        uint32_t pin = LED_FIRST + (i++ % 4u);
+ 8000220:	4633      	mov	r3, r6
+ 8000222:	e7ea      	b.n	80001fa <main+0x4a>
+ 8000224:	40023000 	.word	0x40023000
+ 8000228:	40020000 	.word	0x40020000
+
+0800022c <Default_Handler>:
+    for (;;) {}
+}
+
+void Default_Handler(void)
+{
+    for (;;) {}
+ 800022c:	e7fe      	b.n	800022c <Default_Handler>
+	...
+
+08000230 <Reset_Handler>:
+{
+ 8000230:	b508      	push	{r3, lr}
+    *(volatile uint32_t *)0xE000ED88u |= (0xFu << 20);
+ 8000232:	f04f 22e0 	mov.w	r2, #3758153728	@ 0xe000e000
+ 8000236:	f8d2 3d88 	ldr.w	r3, [r2, #3464]	@ 0xd88
+ 800023a:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
+ 800023e:	f8c2 3d88 	str.w	r3, [r2, #3464]	@ 0xd88
+    __asm volatile ("dsb\n isb");
+ 8000242:	f3bf 8f4f 	dsb	sy
+ 8000246:	f3bf 8f6f 	isb	sy
+    for (uint32_t *dst = &_sdata; dst < &_edata; ) *dst++ = *src++;
+ 800024a:	4b0a      	ldr	r3, [pc, #40]	@ (8000274 <Reset_Handler+0x44>)
+    const uint32_t *src = &_sidata;
+ 800024c:	4a0a      	ldr	r2, [pc, #40]	@ (8000278 <Reset_Handler+0x48>)
+    for (uint32_t *dst = &_sdata; dst < &_edata; ) *dst++ = *src++;
+ 800024e:	e003      	b.n	8000258 <Reset_Handler+0x28>
+ 8000250:	f852 1b04 	ldr.w	r1, [r2], #4
+ 8000254:	f843 1b04 	str.w	r1, [r3], #4
+ 8000258:	4908      	ldr	r1, [pc, #32]	@ (800027c <Reset_Handler+0x4c>)
+ 800025a:	428b      	cmp	r3, r1
+ 800025c:	d3f8      	bcc.n	8000250 <Reset_Handler+0x20>
+    for (uint32_t *dst = &_sbss;  dst < &_ebss;  ) *dst++ = 0u;
+ 800025e:	4b08      	ldr	r3, [pc, #32]	@ (8000280 <Reset_Handler+0x50>)
+ 8000260:	e002      	b.n	8000268 <Reset_Handler+0x38>
+ 8000262:	2200      	movs	r2, #0
+ 8000264:	f843 2b04 	str.w	r2, [r3], #4
+ 8000268:	4a06      	ldr	r2, [pc, #24]	@ (8000284 <Reset_Handler+0x54>)
+ 800026a:	4293      	cmp	r3, r2
+ 800026c:	d3f9      	bcc.n	8000262 <Reset_Handler+0x32>
+    (void)main();
+ 800026e:	f7ff ff9f 	bl	80001b0 <main>
+    for (;;) {}
+ 8000272:	e7fe      	b.n	8000272 <Reset_Handler+0x42>
+ 8000274:	20000000 	.word	0x20000000
+ 8000278:	08000288 	.word	0x08000288
+ 800027c:	20000000 	.word	0x20000000
+ 8000280:	20000000 	.word	0x20000000
+ 8000284:	20000004 	.word	0x20000004

@@ -1,1 +1,2 @@
-build/main.o: src/main.c
+build/main.o: src/main.c inc/armarchexp.h
+inc/armarchexp.h:
